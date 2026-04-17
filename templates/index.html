@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoPulse | Volatility Forecaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-card">
+        <div class="header">
+            <div class="logo">⚡</div>
+            <h1>CryptoPulse</h1>
+            <p>Predicting market stability using XGBoost</p>
+        </div>
+
+        <form action="/predict" method="post" class="predict-form">
+            <div class="input-group">
+                <label>Close Price</label>
+                <input type="number" name="close" step="any" placeholder="e.g. 64000.50" required>
+            </div>
+            <div class="input-group">
+                <label>24h Volume</label>
+                <input type="number" name="volume" step="any" placeholder="e.g. 1200000" required>
+            </div>
+            <div class="input-group">
+                <label>Market Cap</label>
+                <input type="number" name="marketCap" step="any" placeholder="e.g. 1.2T" required>
+            </div>
+            <div class="input-group">
+                <label>Yesterday's Volatility</label>
+                <input type="number" name="lag" step="any" placeholder="e.g. 0.045" required>
+            </div>
+            
+            <button type="submit" class="submit-btn">Analyze Volatility</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-area">
+            <span>Forecasted Risk Score:</span>
+            <h2 class="prediction-value">{{ prediction_text.split(':')[-1] }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

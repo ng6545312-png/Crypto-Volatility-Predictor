@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: CryptoVolatilityPrediction
+Version: 0.0.1
+Summary: Machine Learning project for forecasting cryptocurrency market stability[cite: 1, 20].
+Author: Neha
+Author-email: your_email@example.com
+Requires-Dist: pandas
+Requires-Dist: numpy
+Requires-Dist: matplotlib
+Requires-Dist: seaborn
+Requires-Dist: plotly
+Requires-Dist: scikit-learn
+Requires-Dist: xgboost
+Requires-Dist: catboost
+Requires-Dist: streamlit
+Requires-Dist: flask
+Requires-Dist: python-dotenv
+Requires-Dist: setuptools
+Dynamic: author
+Dynamic: author-email
+Dynamic: requires-dist
+Dynamic: summary
